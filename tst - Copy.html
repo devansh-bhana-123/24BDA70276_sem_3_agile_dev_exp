@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Silent Grind — Luxury Motivation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #0b0b0d;
+      --bg-2: #0f1113;
+      --glass: rgba(255,255,255,0.04);
+      --gold:#d4af37;
+      --muted: rgba(255,255,255,0.65);
+      --accent: linear-gradient(90deg, rgba(212,175,55,1) 0%, rgba(255,215,110,1) 100%);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;background:radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.02), transparent), linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color:#eef2f6;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+    .stage{width:100%;max-width:1100px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:stretch}
+
+    /* Left: Hero */
+    .hero{background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:20px;padding:36px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(2,6,23,0.6);position:relative;overflow:hidden}
+    .badge{display:inline-block;padding:8px 14px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(212,175,55,0.12);color:var(--gold);font-weight:600;font-size:13px}
+    h1{font-family:Cinzel,serif;font-weight:700;font-size:42px;margin:20px 0 6px;letter-spacing:0.6px}
+    p.lead{color:var(--muted);margin:0 0 18px;line-height:1.45}
+
+    .car-wrap{position:relative;height:260px;display:flex;align-items:center;justify-content:center}
+    /* stylized sports car silhouette */
+    .car-svg{width:100%;max-width:760px;height:220px}
+    .shine{position:absolute;right:-40px;top:30px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(255,230,160,0.12), transparent 35%);filter:blur(18px);mix-blend-mode:screen}
+
+    .controls{display:flex;gap:12px;margin-top:16px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px 16px;border-radius:12px;color:#fff;font-weight:600;cursor:pointer}
+    .btn.primary{background:var(--gold);color:#0b0b0d;border:none;box-shadow:0 8px 22px rgba(212,175,55,0.12)}
+
+    /* Right: Panel */
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:22px;border:1px solid rgba(255,255,255,0.03)}
+    .panel h3{margin:0 0 8px;font-size:18px;color:var(--gold);font-weight:700}
+    .stat-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+    .muted{color:var(--muted);font-size:13px}
+
+    .progress{height:12px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,#ffd27a,#d4af37);width:0%;transition:width 700ms cubic-bezier(.2,.9,.2,1)}
+
+    .micro-input{display:flex;gap:8px;margin-top:12px}
+    input[type="text"]{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff}
+
+    .log{margin-top:12px;max-height:180px;overflow:auto;padding-right:6px}
+    .log p{margin:8px 0;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);font-size:14px}
+
+    footer{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
+
+    /* exhaust particles */
+    .exhaust{position:absolute;left:22px;bottom:22px;width:120px;height:60px;pointer-events:none}
+    .particle{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(212,175,55,0.9);opacity:0;transform:translateY(0);animation:rise 1800ms linear infinite}
+    .particle.p1{left:10px;animation-delay:0ms}
+    .particle.p2{left:28px;animation-delay:200ms}
+    .particle.p3{left:46px;animation-delay:400ms}
+    .particle.p4{left:64px;animation-delay:600ms}
+    @keyframes rise{0%{opacity:0;transform:translateY(0) scale(.7)}10%{opacity:1}100%{opacity:0;transform:translateY(-120px) scale(1.8)}}
+
+    /* responsive */
+    @media (max-width:980px){.stage{grid-template-columns:1fr;}.car-wrap{height:200px}.hero{padding:24px}}
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="hero">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <span class="badge">SILENT GRIND</span>
+        <div class="muted">Peak Window — 11–20 | Mode: COMPOUND</div>
+      </div>
+
+      <h1>Build Quietly. Arrive Loud.</h1>
+      <p class="lead">Turn pressure into momentum. Every micro-win is a brick. Drive the days, own the decade — the rest is noise.</p>
+
+      <div class="car-wrap">
+        <div class="shine"></div>
+        <!-- Generic sports car silhouette (stylized, no brand) -->
+        <svg class="car-svg" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#ffd27a"/>
+              <stop offset="1" stop-color="#d4af37"/>
+            </linearGradient>
+            <filter id="f1" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="12" result="b"/>
+              <feBlend in="SourceGraphic" in2="b"/>
+            </filter>
+          </defs>
+          <g filter="url(#f1)">
+            <path d="M50 210 C120 140, 260 110, 420 110 C480 110, 540 100, 620 100 C760 100, 900 140, 1150 160 L1140 190 C950 210, 740 220, 600 220 C520 220, 420 210, 300 210 C220 210, 100 210, 50 210Z" fill="url(#g1)" opacity="0.16"/>
+          </g>
+          <path d="M40 200 C120 140, 260 110, 420 110 C480 110, 540 100, 620 100 C760 100, 900 140, 1140 160 L1115 190 C950 210, 740 220, 600 220 C520 220, 420 210, 300 210 C220 210, 100 210, 40 200Z" fill="#dbe6ef" opacity="0.06"/>
+          <path d="M120 200 C170 160, 250 140, 420 140 C520 140, 580 130, 700 110 C820 90, 940 120, 1080 150 L1060 180 C930 200, 760 200, 600 200 C520 200, 420 200, 300 200 C220 200, 140 200, 120 200Z" fill="#ffffff" opacity="0.02"/>
+
+          <!-- main silhouette -->
+          <path d="M70 180 C140 120, 260 95, 420 95 C500 95, 560 90, 640 90 C780 90, 920 120, 1120 140 L1090 175 C950 195, 760 200, 610 200 C540 200, 440 200, 330 200 C230 200, 120 190, 70 180Z" fill="#0b0b0d" stroke="rgba(212,175,55,0.28)" stroke-width="3"/>
+
+          <!-- wheel hints -->
+          <circle cx="350" cy="210" r="30" fill="#0b0b0d" stroke="rgba(255,255,255,0.04)" stroke-width="6"/>
+          <circle cx="820" cy="210" r="36" fill="#0b0b0d" stroke="rgba(255,255,255,0.04)" stroke-width="6"/>
+
+          <!-- detail stripe -->
+          <path d="M160 140 C300 120, 460 120, 760 120" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.95"/>
+        </svg>
+
+        <div class="exhaust" aria-hidden>
+          <div class="particle p1"></div>
+          <div class="particle p2"></div>
+          <div class="particle p3"></div>
+          <div class="particle p4"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="microBtn">Claim Micro-Win</button>
+        <button class="btn" id="focusBtn">Silent Mode: ON</button>
+      </div>
+
+      <div style="position:absolute;right:26px;bottom:26px;font-size:12px;color:var(--muted)">Made for the grind — keep it silent, keep it real.</div>
+    </section>
+
+    <aside class="panel">
+      <h3>Daily Compound Progress</h3>
+      <div class="stat-row">
+        <div>
+          <div style="font-size:20px;font-weight:800">Micro-wins</div>
+          <div class="muted">Today's logged wins</div>
+        </div>
+        <div style="text-align:right">
+          <div id="count" style="font-weight:800;font-size:22px">0</div>
+          <div class="muted">/ 10 goal</div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="progress"><i id="bar"></i></div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between">
+        <div class="muted">Set micro-win</div>
+        <div style="font-weight:700;color:var(--gold);">Make it count</div>
+      </div>
+
+      <div class="micro-input">
+        <input id="taskInput" type="text" placeholder="Example: Ship one feature or follow-up" />
+        <button class="btn primary" id="logBtn">Log</button>
+      </div>
+
+      <div class="log" id="log"></div>
+
+      <footer>
+        <small>Tip: One sincere micro-win a day compounds into unstoppable momentum. Focus 11–20. Be silent — arrive loud.</small>
+      </footer>
+    </aside>
+  </div>
+
+  <script>
+    // state
+    const GOAL = 10;
+    const countEl = document.getElementById('count');
+    const bar = document.getElementById('bar');
+    const logWrap = document.getElementById('log');
+    const input = document.getElementById('taskInput');
+    const microBtn = document.getElementById('microBtn');
+    const logBtn = document.getElementById('logBtn');
+    const focusBtn = document.getElementById('focusBtn');
+
+    // load
+    let state = JSON.parse(localStorage.getItem('silentGrind')) || {count:0, logs:[], focus:true};
+    function render(){
+      countEl.textContent = state.count;
+      const pct = Math.min(100, Math.round((state.count/GOAL)*100));
+      bar.style.width = pct + '%';
+      logWrap.innerHTML = state.logs.map(l=>`<p><strong>${new Date(l.t).toLocaleTimeString()}</strong> — ${escapeHtml(l.msg)}</p>`).join('');
+      focusBtn.textContent = state.focus? 'Silent Mode: ON' : 'Silent Mode: OFF';
+    }
+    function save(){localStorage.setItem('silentGrind', JSON.stringify(state));}
+    render();
+
+    function escapeHtml(s){ return s.replace(/[&<>\"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+    function toast(msg){
+      const el = document.createElement('div');
+      el.style.position='fixed';el.style.left='50%';el.style.transform='translateX(-50%)';el.style.bottom='28px';el.style.padding='12px 18px';el.style.background='linear-gradient(90deg,#111,#222)';el.style.border='1px solid rgba(255,255,255,0.04)';el.style.color='#fff';el.style.borderRadius='10px';el.style.boxShadow='0 8px 30px rgba(0,0,0,0.6)';el.style.zIndex=9999;el.style.fontWeight=700;el.textContent=msg;
+      document.body.appendChild(el);
+      setTimeout(()=>el.style.opacity='0',1700);
+      setTimeout(()=>el.remove(),2200);
+    }
+
+    microBtn.addEventListener('click', ()=>{
+      // small randomized micro action
+      const samples = [
+        'Sent follow-up to 1 lead',
+        'Solved 1 coding bug',
+        'Wrote a new feature idea',
+        'Prepared ad copy',
+        'Cleaned repo & pushed commit'
+      ];
+      const msg = samples[Math.floor(Math.random()*samples.length)];
+      state.count = Math.min(GOAL, state.count + 1);
+      state.logs.unshift({t:Date.now(), msg});
+      save();render();toast('Micro-win logged — keep pulling');
+    });
+
+    logBtn.addEventListener('click', ()=>{
+      const text = input.value.trim();
+      if(!text) { toast('Enter a micro-win'); return; }
+      state.count = Math.min(GOAL, state.count + 1);
+      state.logs.unshift({t:Date.now(), msg:text});
+      input.value=''; save(); render(); toast('Logged — compound in motion');
+    });
+
+    focusBtn.addEventListener('click', ()=>{
+      state.focus = !state.focus; save(); render();
+      toast(state.focus? 'Silent mode enabled' : 'Silent mode disabled');
+    });
+
+    // small keyboard shortcut
+    document.addEventListener('keydown', (e)=>{ if(e.key==='m'){ microBtn.click(); } if(e.key==='f'){ focusBtn.click(); } });
+
+    // reset count at midnight (local)
+    function midnightReset(){
+      const now = new Date();
+      const untilMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1,0,0,3) - now;
+      setTimeout(()=>{ state.count=0; state.logs=[]; save(); render(); midnightReset(); }, untilMidnight);
+    }
+    midnightReset();
+  </script>
+</body>
+</html>
